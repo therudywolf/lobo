@@ -1,11 +1,17 @@
 title = "lobo gitleaks"
 
-# Default ruleset plus one rule for what this project could actually leak.
-# Wallpapers are static HTML, GLSL and JS: nothing here is expected to look like a secret,
-# so there is no allowlist. If a fixture ever has to, allowlist that one path, not a word.
+# Default ruleset plus a rule for what this project could actually leak, and the WireGuard rule
+# every repo of this owner carries. Wallpapers are static HTML, GLSL and JS: nothing here is expected
+# to look like a secret, so there is no allowlist. If a fixture ever has to, allowlist that one path.
 
 [extend]
 useDefault = true
+
+[[rules]]
+id = "wireguard-key"
+description = "WireGuard PrivateKey or PresharedKey: 32 bytes in base64"
+regex = '''(?i)\b(PrivateKey|PresharedKey)\s*=\s*[A-Za-z0-9+/]{43}='''
+keywords = ["privatekey", "presharedkey"]
 
 [[rules]]
 id = "local-user-path"

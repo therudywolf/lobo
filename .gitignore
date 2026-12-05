@@ -6,9 +6,18 @@
 *.pem
 *.pfx
 *.p12
+id_rsa*
+id_ed25519*
+*.kdbx
 secrets.*
 credentials*.json
 config.local.*
+
+# dumps and binary data: nothing of the kind belongs to a wallpaper
+*.bin
+*.hex
+*.img
+*.csv
 
 # Wallpaper Engine's own config.json holds the Windows and Steam account names and local paths
 config.json
