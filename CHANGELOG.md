@@ -27,5 +27,6 @@ First release: one wallpaper, **reaper**.
   does not wear down over weeks of uptime.
 - `tools/install.ps1` copies a wallpaper into Wallpaper Engine's own projects folder and opens it (`-NoApply`,
   `-Monitor`, `-Uninstall`); `tools/shot.py` renders headless screenshots and times frames; `tools/check.py`
-  runs the static checks that CI runs; `tools/package.py` builds the release zip and its SHA-256.
+  runs the static checks that CI runs; `tools/package.py` builds the release zip and its SHA-256, byte for byte
+  the same on any OS.
 - A Content-Security-Policy in `index.html`: no network, scripts only from the wallpaper's own folder.

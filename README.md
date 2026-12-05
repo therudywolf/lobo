@@ -58,7 +58,7 @@ Close up, at 8 px letters:
 
 You need Wallpaper Engine from Steam and a graphics card with WebGL2. Only an RTX 4070 has been measured.
 
-From the [latest release](https://github.com/therudywolf/lobo/releases/latest): download `lobo-<version>.zip`, check it against `SHA256SUMS` (`Get-FileHash lobo-<version>.zip`), unpack it and run the installer from the unpacked folder. From git:
+From the [latest release](https://github.com/therudywolf/lobo/releases/latest): download `lobo-<version>.zip`, check it against `SHA256SUMS` (`Get-FileHash lobo-<version>.zip`), unpack it and run the installer from the unpacked folder. The zip is rebuilt bit for bit from its tag on any OS: `git checkout v<version>` and `python tools/package.py` print the same SHA-256. From git:
 
 ```powershell
 git clone https://github.com/therudywolf/lobo.git

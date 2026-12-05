@@ -3,9 +3,12 @@
     python tools/package.py
 
 The zip holds what a user needs without git: the wallpapers, the installer, the READMEs with their pictures,
-LICENSE, NOTICE, CHANGELOG.md and VERSION, all under one folder lobo-<version>/. Entries are sorted, text files get LF line
-ends, and every entry carries the release date from CHANGELOG.md as its time, so packing the same tree twice
-gives the same bytes. Standard library only.
+LICENSE, NOTICE, CHANGELOG.md and VERSION, all under one folder lobo-<version>/.
+
+The same tree gives the same bytes on any OS and Python version, so anyone can rebuild a release asset from
+its tag and compare it with SHA256SUMS. For that the entries are sorted, text files get LF line ends, every
+entry carries the release date from CHANGELOG.md and Unix attributes, and nothing is compressed: deflate
+output depends on the zlib build, and the pictures are JPEGs already. Standard library only.
 """
 import hashlib
 import re
@@ -43,13 +46,14 @@ def main():
     dist.mkdir(exist_ok=True)
     name = f"lobo-{version}"
     archive = dist / f"{name}.zip"
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as z:
         for path in release_files():
             data = path.read_bytes()
             if path.suffix.lower() in TEXT_SUFFIXES:
                 data = data.replace(b"\r\n", b"\n")
             info = zipfile.ZipInfo(f"{name}/{path.relative_to(ROOT).as_posix()}", stamp)
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
+            info.create_system = 3                 # Unix; ZipInfo picks 0 on Windows and 3 elsewhere
             info.external_attr = 0o644 << 16
             z.writestr(info, data)
 
