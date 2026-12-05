@@ -6,7 +6,7 @@
 
 lobo: волчьи обои для Wallpaper Engine (тип «web»), первые и пока единственные — **reaper**: белый волк-жнец на фоне затмения, трёхмерная сцена на функциях расстояния, которая каждый кадр трассируется в WebGL2 и раскладывается на символы ASCII по форме. Без библиотек и сборки. README по умолчанию на английском (`README.md`), русский в `README.ru.md`; этот файл и `docs/WORKSHOP.md` для сопровождающего, на русском. Версия `1.0.0` (`VERSION`, `CHANGELOG.md`). Лицензия PolyForm Noncommercial 1.0.0: source-available, не open source.
 
-Локальный git на ветке `main`, коммитов ещё нет. Репо `therudywolf/lobo` на GitHub нет (имя свободно, проверено `gh repo view`). В Workshop не опубликовано. Обои стоят у владельца в Wallpaper Engine как `myprojects\lobo-reaper`.
+Репо [therudywolf/lobo](https://github.com/therudywolf/lobo), публичное с 05.12.2026. Выпуск [v1.0.0](https://github.com/therudywolf/lobo/releases/tag/v1.0.0): аннотированный тег на `990e4b2`, `lobo-1.0.0.zip` (SHA-256 `72c09d067aef0a7b3a77a705459cb713901eac97c9944c5ad165463c94122d42`) и `SHA256SUMS`. В Workshop не опубликовано. Обои стоят у владельца в Wallpaper Engine как `myprojects\lobo-reaper`.
 
 ## Что проверено (05.12.2026)
 
@@ -17,14 +17,16 @@ lobo: волчьи обои для Wallpaper Engine (тип «web»), первы
 | Стоимость кадра | RTX 4070, Chrome без окна, Wallpaper Engine на паузе, медиана четырёх прогонов по 900 кадров: 0,76 мс на 1920x1080, 0,92 мс на 3440x1440, 0,81 мс на 3840x2160 (авторазмер символа), 1,59 мс на 3440x1440 при символе 5 px. Короткие прогоны по 120 кадров дают разброс 0,6–3 мс: видеокарта не успевает поднять частоту |
 | В Wallpaper Engine | Установлено из распакованного `lobo-1.0.0.zip` через Windows PowerShell 5.1.26100 (`Installed`, `Applied`, код 0). Оверлей `hud`, включённый командой движка: 30,0 fps при лимите 30, холст 3440x1440, сетка 430x90 символов 8x16 px (авто), отъезд 1,00; события мыши и звука приходят. `glyphsize` из движка: `"12"` даёт сетку 286x60 по 12x24 px, `"0"` возвращает авто |
 | Подписи настроек | Формат `general.localization` сверен с документацией движка («Property Translation») и с его `ui\dist\scripts\scripts.js` (`insertTranslations` берёт только ключи `ui_`); коды языков взяты из папки `locale` движка: `en-us`, `ru-ru`. Панель настроек глазами не смотрел |
-| gitleaks 8.30.1 | Дерево: 0 находок и с конфигом репо, и с голыми правилами по умолчанию. Истории ещё нет |
+| gitleaks 8.30.1 | Дерево: 0 находок и с конфигом репо, и с голыми правилами по умолчанию. История после публикации (`gitleaks git`, 3 коммита): 0 находок. У GitHub 0 оповещений secret scanning |
 | pre-commit 4.7.0, `run --all-files` на 28 файлах | `detect-private-key`, `check-added-large-files`, `check-merge-conflict`, `check-json`, `tools/check.py`: прошли. Хук gitleaks пропущен (`SKIP`): он собирается из исходников на Go, сам gitleaks прогнан отдельно. Файлы потом сняты с индекса |
 | Ручной поиск по дереву | Нет «claude» (кроме `.claude/` в `.gitignore`, как в других публичных репо), личной почты, путей `C:\Users\<имя>`, имён, путей библиотеки Steam |
-| Архив выпуска | `python tools/package.py` дважды подряд даёт один SHA-256; 15 файлов, около 1,1 МБ |
+| Архив выпуска | `python tools/package.py`: 15 файлов, 1250 КБ, SHA-256 `72c09d06…` один и тот же на Windows (Python 3.12), в Docker `python:3.14-slim`, в CI на Ubuntu и из чистого клона тега `v1.0.0`. Архив, скачанный обратно из выпуска, совпадает, `digest` ассета у GitHub тот же |
+| CI на GitHub | `checks` и `Secret scan` зелёные на `505dabb` и `990e4b2`; `checks` печатает тот же SHA-256 архива |
+| Настройки репо (API) | public; Wiki, Projects и Discussions выключены; 9 topics; secret scanning, push protection, private vulnerability reporting, Dependabot alerts и security updates включены, как в tg-deleter и OneToThree; карточка загружена (`usesCustomOpenGraphImage: true`). Лицензию GitHub не распознаёт (`NOASSERTION`), у tg-deleter с тем же `LICENSE` так же |
 | Ссылки в Markdown | Относительные ссылки и якоря во всех `.md` ведут на существующие файлы и заголовки |
 | Личность коммитов | В репо `Rudy Wolf <64037104+therudywolf@users.noreply.github.com>`; глобальный хук `~/.git-hooks/pre-commit` гоняет gitleaks по индексу. Из-за глобального `core.hooksPath` команда `pre-commit install` здесь откажется, и не нужна |
 
-Не проверено: подписи в панели Wallpaper Engine глазами (русские и английские), видеокарты кроме RTX 4070, мониторы не 21:9 вживую (только рендеры), Windows 10, CI на GitHub (репо ещё нет).
+Не проверено: подписи в панели Wallpaper Engine глазами (русские и английские), видеокарты кроме RTX 4070, мониторы не 21:9 вживую (только рендеры), Windows 10.
 
 ## Данные и секреты вне git
 
@@ -38,13 +40,13 @@ lobo: волчьи обои для Wallpaper Engine (тип «web»), первы
 - [x] `.github/workflows/checks.yml` (`tools/check.py` и сборка архива) и `gitleaks.yml` (как в tg-deleter)
 - [x] карточка `.github/social-preview.png`, 1280x640, 316 КБ, сделана `social_card.py` из папки аудита по отдельному манифесту
 - [x] project.json: подписи `en-us` и `ru-ru`, описание EN и RU, жанры `Animal` и `Fantasy`
-- [ ] репо `therudywolf/lobo` (public) с описанием и topics
-- [ ] два коммита от владельца без трейлеров: корневой с файлами защиты, затем остальное. Пушить по очереди: тогда workflow приходят во втором push, и gitleaks-action не падает на корневом коммите
-- [ ] secret scanning, push protection, private vulnerability reporting, Dependabot alerts; Wiki и Projects выключить
-- [ ] карточку загрузить в настройках репо (API нет, только через сайт)
-- [ ] выпуск `v1.0.0`: `lobo-1.0.0.zip` и `SHA256SUMS` из `tools/package.py`
+- [x] репо `therudywolf/lobo` (public) с описанием и 9 topics
+- [x] коммиты от владельца без трейлеров, запушены по очереди: корневой `a1945a7` с файлами защиты, затем `505dabb` с остальным (workflow пришли во втором push, и gitleaks-action не упал на корневом коммите), затем `990e4b2`: архив одинаковый на любой ОС
+- [x] secret scanning, push protection, private vulnerability reporting, Dependabot alerts; Wiki и Projects выключены
+- [x] карточка загружена в настройках репо (API нет, только через сайт)
+- [x] выпуск `v1.0.0`: `lobo-1.0.0.zip` и `SHA256SUMS`, собраны `tools/package.py` из чистого клона тега
 - [ ] Workshop: публикует владелец по `docs/WORKSHOP.md`; потом `workshopid` в `project.json` и ссылка в оба README
-- [ ] `Projects\Home\REPOS.md`: строку lobo обновить после публикации
+- [x] `Projects\Home\REPOS.md`: строка lobo обновлена
 
 ## Прежние имена
 
