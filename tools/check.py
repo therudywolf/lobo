@@ -11,7 +11,8 @@ For every wallpaper in wallpapers/<name>/:
   - index.html carries the Content-Security-Policy that keeps the page offline and loads scripts only from
     its own folder;
   - no network, storage or eval API appears in the scripts;
-  - node --check accepts every script (skipped with a note when node is not installed).
+  - node --check accepts every script (skipped with a note when node is not installed);
+  - once it is in the Steam Workshop (workshopid in project.json), both READMEs link to that item.
 And for the repository: VERSION is semver and CHANGELOG.md has a section for it; NOTICE has its Required Notice.
 Standard library only.
 """
@@ -147,6 +148,19 @@ def check_page(c, name, folder, project):
     return sorted(set(files) | set(folder.rglob("*.js")))
 
 
+def check_workshop(c, name, project):
+    wid = project.get("workshopid") if project else None
+    if wid is None:
+        return
+    c.ok(isinstance(wid, str) and wid.isdigit(), f"{name}: workshopid {wid!r} is not a string of digits")
+    url = project.get("workshopurl")
+    c.ok(url is None or str(url).endswith(f"/{wid}"), f"{name}: workshopurl {url!r} does not end in /{wid}")
+    for readme in ("README.md", "README.ru.md"):
+        text = (ROOT / readme).read_text(encoding="utf-8") if (ROOT / readme).is_file() else ""
+        c.ok(f"steamcommunity.com/sharedfiles/filedetails/?id={wid}" in text,
+             f"{name}: {readme} does not link Workshop item {wid}")
+
+
 def check_syntax(c, scripts):
     node = shutil.which("node")
     if not node:
@@ -174,6 +188,7 @@ def main():
     for folder in folders:
         project = check_project(c, folder.name, folder)
         scripts += check_page(c, folder.name, folder, project)
+        check_workshop(c, folder.name, project)
     check_syntax(c, scripts)
     check_repo(c)
     if c.failed:

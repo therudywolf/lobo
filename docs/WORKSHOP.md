@@ -2,17 +2,21 @@
 
 Заметка для сопровождающего. Публикует владелец сам, из окна Wallpaper Engine: там нужно принять соглашение Steam Workshop и выбрать видимость.
 
-## Что уже готово
+**Опубликовано 05.12.2026**, публично: [предмет 3851109590](https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590).
+
+## Что опубликовано
 
 | Что | Где | Состояние |
 |---|---|---|
+| Предмет | `project.json`, `workshopid`, `workshopurl` | `3851109590` |
 | Название | `project.json`, `title` | `Lobo · Reaper — ASCII wolf` |
-| Описание по умолчанию | `project.json`, `description` | английский абзац и русский абзац; полный текст для страницы ниже |
-| Жанры | `project.json`, `tags` | `Animal`, `Fantasy` |
-| Возрастной рейтинг | `project.json`, `contentrating` | `Everyone`: ни крови, ни наготы |
-| Превью | `wallpapers/reaper/preview.jpg` | 512x512, 98 КБ при лимите Workshop 1 МБ |
+| Описание | `project.json`, `description` | английский абзац и русский абзац, простой текст. На странице предмета стоит он же, без строки про фан-арт и ссылки на GitHub; полный текст ниже |
+| Жанр | `project.json`, `tags` | `Animal`; движок сам добавил теги Web, Wallpaper, Audio responsive, Customizable, Dynamic resolution, Everyone |
+| Возрастной рейтинг | `project.json`, `contentrating`, `ratingsex`, `ratingviolence` | `Everyone`, `none`, `none`: ни крови, ни наготы |
+| Видимость | `project.json`, `visibility` | `public` |
+| Превью | `wallpapers/reaper/preview.jpg` | снимок из редактора 1024x1024, 819 КБ при лимите Мастерской 1 МБ |
 | Подписи настроек | `project.json`, `general.localization` | `en-us` и `ru-ru`; остальные языки движка видят английский |
-| Звук | `general.supportsaudioprocessing` | `true`: движок сам поставит пометку «реагирует на звук» |
+| Звук | `general.supportsaudioprocessing` | `true`: движок сам поставил тег Audio responsive |
 
 ## Перед публикацией
 
@@ -33,9 +37,13 @@
 
 **Сразу после публикации** движок записывает `"workshopid"` в `project.json` копии в `myprojects`. Это число надо перенести в `wallpapers/reaper/project.json` в репозитории и закоммитить: `tools/install.ps1` зеркалит папку из репо и иначе затрёт `workshopid`, а без него следующая публикация создаст новый предмет вместо обновления старого. Число публичное, это не секрет. Ссылку на предмет добавить в раздел установки обоих README.
 
+Сделано в коммите `82ac980`: `project.json` и `preview.jpg` в репо такие, какими их записал редактор (он же поднял `version` до 2, перенумеровал `order` настроек с 100, добавил `index` и рейтинги). Ссылка и значок в обоих README, `tools/check.py` падает, если README потеряет ссылку на предмет из `project.json`.
+
 ## Обновление
 
 Правка в репо → `tools\install.ps1` → открыть проект в редакторе → «Поделиться в Мастерской» → тот же предмет, «Обновить», короткая заметка об изменениях (можно взять из `CHANGELOG.md`). Подписчики получат обновление сами.
+
+После публикации сверить `project.json` и `preview.jpg` в `myprojects\lobo-reaper` с репо: редактор переписывает их сам, отличия перенести в репо, иначе следующий `tools\install.ps1` их затрёт.
 
 ## Риски
 
@@ -44,7 +52,7 @@
 
 ## Текст для страницы предмета
 
-Steam понимает BBCode: `[h1]`, `[b]`, `[list]`, `[*]`, `[url=…]`.
+Сейчас на странице простое описание из `project.json`. Этот текст вставляется прямо на странице предмета, в блоке управления автора («изменить название и описание»), без перезаливки обоев. Steam понимает BBCode: `[h1]`, `[b]`, `[list]`, `[*]`, `[url=…]`.
 
 ```text
 [h1]Lobo · Reaper — ASCII wolf[/h1]

@@ -6,13 +6,14 @@
 
 lobo: волчьи обои для Wallpaper Engine (тип «web»), первые и пока единственные — **reaper**: белый волк-жнец на фоне затмения, трёхмерная сцена на функциях расстояния, которая каждый кадр трассируется в WebGL2 и раскладывается на символы ASCII по форме. Без библиотек и сборки. README по умолчанию на английском (`README.md`), русский в `README.ru.md`; этот файл и `docs/WORKSHOP.md` для сопровождающего, на русском. Версия `1.0.0` (`VERSION`, `CHANGELOG.md`). Лицензия PolyForm Noncommercial 1.0.0: source-available, не open source.
 
-Репо [therudywolf/lobo](https://github.com/therudywolf/lobo), публичное с 05.12.2026. Выпуск [v1.0.0](https://github.com/therudywolf/lobo/releases/tag/v1.0.0): аннотированный тег на `990e4b2`, `lobo-1.0.0.zip` (SHA-256 `72c09d067aef0a7b3a77a705459cb713901eac97c9944c5ad165463c94122d42`) и `SHA256SUMS`. В Workshop не опубликовано. Обои стоят у владельца в Wallpaper Engine как `myprojects\lobo-reaper`.
+Репо [therudywolf/lobo](https://github.com/therudywolf/lobo), публичное с 05.12.2026. Выпуск [v1.0.0](https://github.com/therudywolf/lobo/releases/tag/v1.0.0): аннотированный тег на `990e4b2`, `lobo-1.0.0.zip` (SHA-256 `72c09d067aef0a7b3a77a705459cb713901eac97c9944c5ad165463c94122d42`) и `SHA256SUMS`. В Мастерской Steam с 05.12.2026, публично: [3851109590](https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590), публиковал владелец. Обои стоят у владельца в Wallpaper Engine как `myprojects\lobo-reaper`; `project.json` и `preview.jpg` в репо такие, какими их записал редактор движка при публикации.
 
 ## Что проверено (05.12.2026)
 
 | Проверка | Результат |
 |---|---|
-| `python tools/check.py` | 91 проверка, все проходят. На копии с удалённым переводом, переименованной настройкой и вызовом `fetch` падает ровно на этих четырёх местах |
+| `python tools/check.py` | 95 проверок, все проходят. На копии с удалённым переводом, переименованной настройкой и вызовом `fetch` падает ровно на этих четырёх местах; без ссылок на Мастерскую в README падает на обоих README |
+| Мастерская Steam (`GetPublishedFileDetails`, 05.12.2026) | Предмет 3851109590 у приложения 431960: публичный, не заблокирован, название `Lobo · Reaper — ASCII wolf`, 902 758 байт. Теги: Web, Animal, Wallpaper, Audio responsive, Customizable, Dynamic resolution, Everyone. Описание — простой текст из `project.json`: строки про фан-арт и ссылки на GitHub в нём нет. `index.html` и оба скрипта в копии движка побайтно как в репо |
 | Кадр на разных экранах (`tools/shot.py`, Chrome без окна) | После автоотъезда камеры: на 1366x768, 1920x1080, 2560x1600, 3440x1440 и 3840x2160 луна и серпы целиком в кадре; на 1080x1920 волк и луна целиком, серпы срезаны краями (отъезд упирается в 1,9, иначе волк мелкий). 5120x1440 снят до правки: на 32:9 отъезд и так 1,0, всё в кадре |
 | Стоимость кадра | RTX 4070, Chrome без окна, Wallpaper Engine на паузе, медиана четырёх прогонов по 900 кадров: 0,76 мс на 1920x1080, 0,92 мс на 3440x1440, 0,81 мс на 3840x2160 (авторазмер символа), 1,59 мс на 3440x1440 при символе 5 px. Короткие прогоны по 120 кадров дают разброс 0,6–3 мс: видеокарта не успевает поднять частоту |
 | В Wallpaper Engine | Установлено из распакованного `lobo-1.0.0.zip` через Windows PowerShell 5.1.26100 (`Installed`, `Applied`, код 0). Оверлей `hud`, включённый командой движка: 30,0 fps при лимите 30, холст 3440x1440, сетка 430x90 символов 8x16 px (авто), отъезд 1,00; события мыши и звука приходят. `glyphsize` из движка: `"12"` даёт сетку 286x60 по 12x24 px, `"0"` возвращает авто |
@@ -39,13 +40,14 @@ lobo: волчьи обои для Wallpaper Engine (тип «web»), первы
 - [x] README на английском и русском: три бейджа, «What is not here», картинки в `docs/img` (каждая меньше 0,5 МБ)
 - [x] `.github/workflows/checks.yml` (`tools/check.py` и сборка архива) и `gitleaks.yml` (как в tg-deleter)
 - [x] карточка `.github/social-preview.png`, 1280x640, 316 КБ, сделана `social_card.py` из папки аудита по отдельному манифесту
-- [x] project.json: подписи `en-us` и `ru-ru`, описание EN и RU, жанры `Animal` и `Fantasy`
+- [x] project.json: подписи `en-us` и `ru-ru`, описание EN и RU, жанр `Animal` (`Fantasy` при публикации снят)
 - [x] репо `therudywolf/lobo` (public) с описанием и 9 topics
 - [x] коммиты от владельца без трейлеров, запушены по очереди: корневой `a1945a7` с файлами защиты, затем `505dabb` с остальным (workflow пришли во втором push, и gitleaks-action не упал на корневом коммите), затем `990e4b2`: архив одинаковый на любой ОС
 - [x] secret scanning, push protection, private vulnerability reporting, Dependabot alerts; Wiki и Projects выключены
 - [x] карточка загружена в настройках репо (API нет, только через сайт)
 - [x] выпуск `v1.0.0`: `lobo-1.0.0.zip` и `SHA256SUMS`, собраны `tools/package.py` из чистого клона тега
-- [ ] Workshop: публикует владелец по `docs/WORKSHOP.md`; потом `workshopid` в `project.json` и ссылка в оба README
+- [x] Мастерская: владелец опубликовал 05.12.2026; `workshopid` в `project.json`, ссылка и значок в обоих README, `tools/check.py` следит за ссылками
+- [ ] описание предмета в Мастерской заменить полным текстом из `docs/WORKSHOP.md` (строка про фан-арт, ссылка на GitHub); меняется на странице предмета, без перезаливки
 - [x] `Projects\Home\REPOS.md`: строка lobo обновлена
 
 ## Прежние имена

@@ -24,4 +24,4 @@ repos:
         entry: python tools/check.py
         language: python
         pass_filenames: false
-        files: ^(wallpapers/|tools/check\.py$|VERSION$|CHANGELOG\.md$|NOTICE$)
+        files: ^(wallpapers/|tools/check\.py$|VERSION$|CHANGELOG\.md$|NOTICE$|README(\.ru)?\.md$)

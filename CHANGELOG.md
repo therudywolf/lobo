@@ -5,6 +5,20 @@ All notable changes to lobo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **reaper** is in the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590>.
+  Both READMEs link to it, and `tools/check.py` fails if a README loses the link.
+
+### Changed
+
+- `wallpapers/reaper/project.json` and `preview.jpg` are the files Wallpaper Engine's editor wrote on
+  publishing. They carry the `workshopid`, so an update published after `tools/install.ps1` goes to the same
+  Workshop item. The editor also renumbered the settings (`order` from 100, plus `index`), set `visibility`
+  to public, added content ratings and kept the genre `Animal` only; the preview is its 1024x1024 snapshot.
+
 ## [1.0.0] — 2026-12-05
 
 First release: one wallpaper, **reaper**.

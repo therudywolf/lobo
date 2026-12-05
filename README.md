@@ -4,7 +4,7 @@
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange)](LICENSE)
 [![checks](https://github.com/therudywolf/lobo/actions/workflows/checks.yml/badge.svg)](https://github.com/therudywolf/lobo/actions/workflows/checks.yml)
-![platform: Wallpaper Engine, Windows](https://img.shields.io/badge/platform-Wallpaper%20Engine%20%7C%20Windows-blue)
+[![Steam Workshop: reaper](https://img.shields.io/badge/Steam%20Workshop-reaper-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590)
 
 Wolf wallpapers for [Wallpaper Engine](https://store.steampowered.com/app/431960/), drawn in ASCII: black, crimson and white. The first one, **reaper**, is a white reaper wolf in front of an eclipse. It is not a video: a 3D scene is ray-marched on the GPU every frame and turned into letters picked by their shape.
 
@@ -57,6 +57,8 @@ Close up, at 8 px letters:
 ## Install
 
 You need Wallpaper Engine from Steam and a graphics card with WebGL2. Only an RTX 4070 has been measured.
+
+The easy way: [subscribe to reaper in the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590). Wallpaper Engine downloads it and keeps it up to date.
 
 From the [latest release](https://github.com/therudywolf/lobo/releases/latest): download `lobo-<version>.zip`, check it against `SHA256SUMS` (`Get-FileHash lobo-<version>.zip`), unpack it and run the installer from the unpacked folder. The zip is rebuilt bit for bit from its tag on any OS: `git checkout v<version>` and `python tools/package.py` print the same SHA-256. From git:
 
@@ -123,7 +125,7 @@ In Wallpaper Engine itself:
 ## Checks
 
 ```powershell
-python tools/check.py                      # 91 checks: project.json, translations, CSP, banned APIs, JS syntax
+python tools/check.py                      # 95 checks: project.json, translations, CSP, banned APIs, JS syntax, Workshop links
 gitleaks dir . --config .gitleaks.toml     # secrets; also a pre-commit hook and a CI job
 python tools/package.py                    # dist/lobo-<version>.zip and dist/SHA256SUMS
 ```

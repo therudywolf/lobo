@@ -4,7 +4,7 @@
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange)](LICENSE)
 [![checks](https://github.com/therudywolf/lobo/actions/workflows/checks.yml/badge.svg)](https://github.com/therudywolf/lobo/actions/workflows/checks.yml)
-![platform: Wallpaper Engine, Windows](https://img.shields.io/badge/platform-Wallpaper%20Engine%20%7C%20Windows-blue)
+[![Мастерская Steam: reaper](https://img.shields.io/badge/Steam%20Workshop-reaper-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590)
 
 Волчьи обои для [Wallpaper Engine](https://store.steampowered.com/app/431960/), собранные из символов ASCII: чёрное, багровое и белое. Первые обои, **reaper**, — белый волк-жнец на фоне затмения. Это не видео: трёхмерная сцена каждый кадр трассируется на видеокарте и раскладывается на символы, подобранные по форме.
 
@@ -57,6 +57,8 @@
 ## Установка
 
 Нужны Wallpaper Engine из Steam и видеокарта с WebGL2. Замерена только RTX 4070.
+
+Проще всего [подписаться на reaper в Мастерской Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590): Wallpaper Engine сам скачает обои и будет их обновлять.
 
 Из [последнего выпуска](https://github.com/therudywolf/lobo/releases/latest): скачать `lobo-<версия>.zip`, сверить с `SHA256SUMS` (`Get-FileHash lobo-<версия>.zip`), распаковать и запустить установщик из распакованной папки. Архив побайтно собирается из своего тега на любой ОС: `git checkout v<версия>` и `python tools/package.py` печатают тот же SHA-256. Из git:
 
@@ -123,7 +125,7 @@ python tools/shot.py --out shots/a.png --bench 900          # мс на кадр
 ## Проверки
 
 ```powershell
-python tools/check.py                      # 91 проверка: project.json, переводы, CSP, запрещённые API, синтаксис JS
+python tools/check.py                      # 95 проверок: project.json, переводы, CSP, запрещённые API, синтаксис JS, ссылки на Мастерскую
 gitleaks dir . --config .gitleaks.toml     # секреты; ещё хук pre-commit и задача CI
 python tools/package.py                    # dist/lobo-<версия>.zip и dist/SHA256SUMS
 ```
