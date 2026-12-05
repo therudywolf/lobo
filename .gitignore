@@ -1,0 +1,52 @@
+# nothing here needs a secret; keep the usual suspects out anyway
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+secrets.*
+credentials*.json
+config.local.*
+
+# Wallpaper Engine's own config.json holds the Windows and Steam account names and local paths
+config.json
+
+# local renders, captures, logs and leftovers; pictures for git live in docs/img/ and .github/
+shots/
+captures/
+/*.png
+/*.jpg
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# release output (tools/package.py): attached to GitHub releases, never committed
+dist/
+build/
+*.zip
+
+# local agent tooling and scratch
+.claude/
+_scratch/
+
+# python (tools/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# in case a build step ever appears
+node_modules/
+
+# editors and OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store

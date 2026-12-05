@@ -1,0 +1,14 @@
+title = "lobo gitleaks"
+
+# Default ruleset plus one rule for what this project could actually leak.
+# Wallpapers are static HTML, GLSL and JS: nothing here is expected to look like a secret,
+# so there is no allowlist. If a fixture ever has to, allowlist that one path, not a word.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "local-user-path"
+description = "Absolute path inside a Windows user profile: gives away the account name and the machine layout"
+regex = '''(?i)\b[a-z]:[\\/]{1,2}Users[\\/]{1,2}[a-z0-9._ -]+[\\/]'''
+keywords = ["users"]
