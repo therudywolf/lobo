@@ -1,0 +1,12 @@
+Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
+
+The licence covers the code, shaders and pictures in this repository. It gives no rights to characters,
+names or trademarks of others.
+
+The wolf in the "reaper" wallpaper is fan art inspired by Death from DreamWorks Animation's film
+"Puss in Boots: The Last Wish" (2022). This project is not affiliated with or endorsed by DreamWorks
+Animation. No frames, models, textures or sound from the film are used: the scene is built from signed
+distance functions written for this project (wallpapers/reaper/js/shaders.js).
+
+No font is shipped. The letters are drawn at start-up from a monospace font already installed on the
+system (Cascadia Mono, Consolas or Lucida Console on Windows).

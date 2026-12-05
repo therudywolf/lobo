@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to lobo are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] — 2026-12-05
+
+First release: one wallpaper, **reaper**.
+
+### Added
+
+- **reaper**: a white reaper wolf in front of an eclipse, with two sickles. A 3D scene of signed distance
+  functions is ray-marched on the GPU every frame into a buffer of 2x3 samples per letter, and every cell gets
+  the closest of the 95 printable ASCII characters by shape. WebGL2, no libraries, no build step.
+- The head follows the cursor and looks around by itself when the cursor rests; the wolf blinks, twitches an
+  ear and breathes. With sound playing, the eclipse corona turns into spectrum bars, the eyes and the sickle
+  edges flash on bass and the jaw opens.
+- 17 settings in the Wallpaper Engine panel, labelled in English and Russian: accent and light colours, ASCII
+  or pixel style, letter size, hood, sickles, eclipse / blood moon / nothing, forest, snow / embers / rain /
+  clear and its strength, haze, cursor and sound reaction, shimmer, grain, glow, darker edges.
+- Any screen shape: the letter size follows the screen (about 90 rows on the short side: 6 px at 1080p, 8 px
+  at 1440p, 12 px at 2160p), and on screens narrower than 2.05:1 the camera backs off so the sickles stay in
+  the frame (16:9 1.15x, 16:10 1.28x, portrait up to 1.9x).
+- The clock starts over every 4 hours behind a one-second dip to black, so float precision in the shaders
+  does not wear down over weeks of uptime.
+- `tools/install.ps1` copies a wallpaper into Wallpaper Engine's own projects folder and opens it (`-NoApply`,
+  `-Monitor`, `-Uninstall`); `tools/shot.py` renders headless screenshots and times frames; `tools/check.py`
+  runs the static checks that CI runs; `tools/package.py` builds the release zip and its SHA-256.
+- A Content-Security-Policy in `index.html`: no network, scripts only from the wallpaper's own folder.
