@@ -2,239 +2,315 @@
 	"contentrating" : "Everyone",
 	"description" : "A white reaper wolf drawn in ASCII. The 3D scene is ray-marched on the GPU and turned into letters by their shape. The head follows the cursor; the eclipse and the eyes react to sound. No network, no external files.\n\nБелый волк-жнец из ASCII: 3D-сцена трассируется на видеокарте и раскладывается на символы по их форме. Голова следит за курсором, затмение и глаза реагируют на звук. Без сети и внешних файлов.",
 	"file" : "index.html",
-	"general" :
+	"general" : 
 	{
-		"localization" :
+		"localization" : 
 		{
-			"en-us" :
+			"en-us" : 
 			{
+				"ui_lobo_amount" : "Weather strength",
+				"ui_lobo_audio" : "React to sound",
+				"ui_lobo_auto" : "Auto",
+				"ui_lobo_clear" : "Clear",
+				"ui_lobo_eclipse" : "Eclipse",
+				"ui_lobo_embers" : "Embers",
+				"ui_lobo_fog" : "Haze",
+				"ui_lobo_forest" : "Forest at the edges",
+				"ui_lobo_glow" : "Glow",
+				"ui_lobo_glyph" : "Letter size",
+				"ui_lobo_grain" : "Grain",
+				"ui_lobo_halo" : "Behind the wolf",
+				"ui_lobo_hood" : "Hood up",
 				"ui_lobo_ink" : "Light color (fur, steel, snow)",
+				"ui_lobo_moon" : "Blood moon",
+				"ui_lobo_nothing" : "Nothing",
+				"ui_lobo_rain" : "Rain",
+				"ui_lobo_shimmer" : "Letter shimmer",
+				"ui_lobo_sickles" : "Sickles",
+				"ui_lobo_snow" : "Snow",
 				"ui_lobo_style" : "Style",
 				"ui_lobo_style_ascii" : "ASCII",
 				"ui_lobo_style_dots" : "Pixels",
-				"ui_lobo_glyph" : "Letter size",
-				"ui_lobo_auto" : "Auto",
-				"ui_lobo_hood" : "Hood up",
-				"ui_lobo_sickles" : "Sickles",
-				"ui_lobo_halo" : "Behind the wolf",
-				"ui_lobo_eclipse" : "Eclipse",
-				"ui_lobo_moon" : "Blood moon",
-				"ui_lobo_nothing" : "Nothing",
-				"ui_lobo_forest" : "Forest at the edges",
-				"ui_lobo_weather" : "Weather",
-				"ui_lobo_snow" : "Snow",
-				"ui_lobo_embers" : "Embers",
-				"ui_lobo_rain" : "Rain",
-				"ui_lobo_clear" : "Clear",
-				"ui_lobo_amount" : "Weather strength",
-				"ui_lobo_fog" : "Haze",
 				"ui_lobo_tracking" : "Follow the cursor",
-				"ui_lobo_audio" : "React to sound",
-				"ui_lobo_shimmer" : "Letter shimmer",
-				"ui_lobo_grain" : "Grain",
-				"ui_lobo_glow" : "Glow",
-				"ui_lobo_vignette" : "Darker edges"
+				"ui_lobo_vignette" : "Darker edges",
+				"ui_lobo_weather" : "Weather"
 			},
-			"ru-ru" :
+			"ru-ru" : 
 			{
+				"ui_lobo_amount" : "Сила погоды",
+				"ui_lobo_audio" : "Реагировать на звук",
+				"ui_lobo_auto" : "Авто",
+				"ui_lobo_clear" : "Ясно",
+				"ui_lobo_eclipse" : "Затмение",
+				"ui_lobo_embers" : "Искры",
+				"ui_lobo_fog" : "Дымка",
+				"ui_lobo_forest" : "Лес по краям",
+				"ui_lobo_glow" : "Свечение",
+				"ui_lobo_glyph" : "Размер символа",
+				"ui_lobo_grain" : "Зерно",
+				"ui_lobo_halo" : "За спиной",
+				"ui_lobo_hood" : "Капюшон надет",
 				"ui_lobo_ink" : "Цвет света (шерсть, сталь, снег)",
+				"ui_lobo_moon" : "Кровавая луна",
+				"ui_lobo_nothing" : "Ничего",
+				"ui_lobo_rain" : "Дождь",
+				"ui_lobo_shimmer" : "Мерцание символов",
+				"ui_lobo_sickles" : "Серпы",
+				"ui_lobo_snow" : "Снег",
 				"ui_lobo_style" : "Стиль",
 				"ui_lobo_style_ascii" : "ASCII",
 				"ui_lobo_style_dots" : "Пиксели",
-				"ui_lobo_glyph" : "Размер символа",
-				"ui_lobo_auto" : "Авто",
-				"ui_lobo_hood" : "Капюшон надет",
-				"ui_lobo_sickles" : "Серпы",
-				"ui_lobo_halo" : "За спиной",
-				"ui_lobo_eclipse" : "Затмение",
-				"ui_lobo_moon" : "Кровавая луна",
-				"ui_lobo_nothing" : "Ничего",
-				"ui_lobo_forest" : "Лес по краям",
-				"ui_lobo_weather" : "Погода",
-				"ui_lobo_snow" : "Снег",
-				"ui_lobo_embers" : "Искры",
-				"ui_lobo_rain" : "Дождь",
-				"ui_lobo_clear" : "Ясно",
-				"ui_lobo_amount" : "Сила погоды",
-				"ui_lobo_fog" : "Дымка",
 				"ui_lobo_tracking" : "Следить за курсором",
-				"ui_lobo_audio" : "Реагировать на звук",
-				"ui_lobo_shimmer" : "Мерцание символов",
-				"ui_lobo_grain" : "Зерно",
-				"ui_lobo_glow" : "Свечение",
-				"ui_lobo_vignette" : "Затемнение краёв"
+				"ui_lobo_vignette" : "Затемнение краёв",
+				"ui_lobo_weather" : "Погода"
 			}
 		},
-		"properties" :
+		"properties" : 
 		{
-			"schemecolor" :
+			"amount" : 
+			{
+				"index" : 8,
+				"max" : 200,
+				"min" : 0,
+				"order" : 108,
+				"text" : "ui_lobo_amount",
+				"type" : "slider",
+				"value" : 100
+			},
+			"audio" : 
+			{
+				"index" : 11,
+				"order" : 111,
+				"text" : "ui_lobo_audio",
+				"type" : "bool",
+				"value" : true
+			},
+			"fog" : 
+			{
+				"index" : 9,
+				"max" : 200,
+				"min" : 0,
+				"order" : 109,
+				"text" : "ui_lobo_fog",
+				"type" : "slider",
+				"value" : 100
+			},
+			"forest" : 
+			{
+				"index" : 6,
+				"order" : 106,
+				"text" : "ui_lobo_forest",
+				"type" : "bool",
+				"value" : true
+			},
+			"glow" : 
+			{
+				"index" : 14,
+				"max" : 100,
+				"min" : 0,
+				"order" : 114,
+				"text" : "ui_lobo_glow",
+				"type" : "slider",
+				"value" : 60
+			},
+			"glyphsize" : 
+			{
+				"index" : 2,
+				"options" : 
+				[
+					{
+						"label" : "ui_lobo_auto",
+						"value" : "0"
+					},
+					{
+						"label" : "5 px",
+						"value" : "5"
+					},
+					{
+						"label" : "6 px",
+						"value" : "6"
+					},
+					{
+						"label" : "7 px",
+						"value" : "7"
+					},
+					{
+						"label" : "8 px",
+						"value" : "8"
+					},
+					{
+						"label" : "10 px",
+						"value" : "10"
+					},
+					{
+						"label" : "12 px",
+						"value" : "12"
+					},
+					{
+						"label" : "14 px",
+						"value" : "14"
+					},
+					{
+						"label" : "16 px",
+						"value" : "16"
+					}
+				],
+				"order" : 102,
+				"text" : "ui_lobo_glyph",
+				"type" : "combo",
+				"value" : "0"
+			},
+			"grain" : 
+			{
+				"index" : 13,
+				"max" : 100,
+				"min" : 0,
+				"order" : 113,
+				"text" : "ui_lobo_grain",
+				"type" : "slider",
+				"value" : 50
+			},
+			"halo" : 
+			{
+				"index" : 5,
+				"options" : 
+				[
+					{
+						"label" : "ui_lobo_eclipse",
+						"value" : "eclipse"
+					},
+					{
+						"label" : "ui_lobo_moon",
+						"value" : "moon"
+					},
+					{
+						"label" : "ui_lobo_nothing",
+						"value" : "none"
+					}
+				],
+				"order" : 105,
+				"text" : "ui_lobo_halo",
+				"type" : "combo",
+				"value" : "eclipse"
+			},
+			"hood" : 
+			{
+				"index" : 3,
+				"order" : 103,
+				"text" : "ui_lobo_hood",
+				"type" : "bool",
+				"value" : false
+			},
+			"inkcolor" : 
+			{
+				"index" : 0,
+				"order" : 100,
+				"text" : "ui_lobo_ink",
+				"type" : "color",
+				"value" : "0.96 0.96 0.96"
+			},
+			"schemecolor" : 
 			{
 				"order" : 0,
 				"text" : "ui_browse_properties_scheme_color",
 				"type" : "color",
 				"value" : "0.8 0.045 0.085"
 			},
-			"inkcolor" :
+			"shimmer" : 
 			{
-				"order" : 1,
-				"text" : "ui_lobo_ink",
-				"type" : "color",
-				"value" : "0.96 0.96 0.96"
+				"index" : 12,
+				"max" : 100,
+				"min" : 0,
+				"order" : 112,
+				"text" : "ui_lobo_shimmer",
+				"type" : "slider",
+				"value" : 50
 			},
-			"style" :
+			"sickles" : 
 			{
-				"order" : 2,
-				"text" : "ui_lobo_style",
-				"type" : "combo",
-				"value" : "ascii",
-				"options" :
-				[
-					{ "label" : "ui_lobo_style_ascii", "value" : "ascii" },
-					{ "label" : "ui_lobo_style_dots", "value" : "dots" }
-				]
-			},
-			"glyphsize" :
-			{
-				"order" : 3,
-				"text" : "ui_lobo_glyph",
-				"type" : "combo",
-				"value" : "0",
-				"options" :
-				[
-					{ "label" : "ui_lobo_auto", "value" : "0" },
-					{ "label" : "5 px", "value" : "5" },
-					{ "label" : "6 px", "value" : "6" },
-					{ "label" : "7 px", "value" : "7" },
-					{ "label" : "8 px", "value" : "8" },
-					{ "label" : "10 px", "value" : "10" },
-					{ "label" : "12 px", "value" : "12" },
-					{ "label" : "14 px", "value" : "14" },
-					{ "label" : "16 px", "value" : "16" }
-				]
-			},
-			"hood" :
-			{
-				"order" : 4,
-				"text" : "ui_lobo_hood",
-				"type" : "bool",
-				"value" : false
-			},
-			"sickles" :
-			{
-				"order" : 5,
+				"index" : 4,
+				"order" : 104,
 				"text" : "ui_lobo_sickles",
 				"type" : "bool",
 				"value" : true
 			},
-			"halo" :
+			"style" : 
 			{
-				"order" : 6,
-				"text" : "ui_lobo_halo",
-				"type" : "combo",
-				"value" : "eclipse",
-				"options" :
+				"index" : 1,
+				"options" : 
 				[
-					{ "label" : "ui_lobo_eclipse", "value" : "eclipse" },
-					{ "label" : "ui_lobo_moon", "value" : "moon" },
-					{ "label" : "ui_lobo_nothing", "value" : "none" }
-				]
-			},
-			"forest" :
-			{
-				"order" : 7,
-				"text" : "ui_lobo_forest",
-				"type" : "bool",
-				"value" : true
-			},
-			"weather" :
-			{
-				"order" : 8,
-				"text" : "ui_lobo_weather",
+					{
+						"label" : "ui_lobo_style_ascii",
+						"value" : "ascii"
+					},
+					{
+						"label" : "ui_lobo_style_dots",
+						"value" : "dots"
+					}
+				],
+				"order" : 101,
+				"text" : "ui_lobo_style",
 				"type" : "combo",
-				"value" : "snow",
-				"options" :
-				[
-					{ "label" : "ui_lobo_snow", "value" : "snow" },
-					{ "label" : "ui_lobo_embers", "value" : "embers" },
-					{ "label" : "ui_lobo_rain", "value" : "rain" },
-					{ "label" : "ui_lobo_clear", "value" : "none" }
-				]
+				"value" : "ascii"
 			},
-			"amount" :
+			"tracking" : 
 			{
-				"order" : 9,
-				"text" : "ui_lobo_amount",
-				"type" : "slider",
-				"min" : 0,
-				"max" : 200,
-				"value" : 100
-			},
-			"fog" :
-			{
-				"order" : 10,
-				"text" : "ui_lobo_fog",
-				"type" : "slider",
-				"min" : 0,
-				"max" : 200,
-				"value" : 100
-			},
-			"tracking" :
-			{
-				"order" : 11,
+				"index" : 10,
+				"order" : 110,
 				"text" : "ui_lobo_tracking",
 				"type" : "bool",
 				"value" : true
 			},
-			"audio" :
+			"vignette" : 
 			{
-				"order" : 12,
-				"text" : "ui_lobo_audio",
-				"type" : "bool",
-				"value" : true
-			},
-			"shimmer" :
-			{
-				"order" : 13,
-				"text" : "ui_lobo_shimmer",
-				"type" : "slider",
-				"min" : 0,
+				"index" : 15,
 				"max" : 100,
-				"value" : 50
-			},
-			"grain" :
-			{
-				"order" : 14,
-				"text" : "ui_lobo_grain",
-				"type" : "slider",
 				"min" : 0,
-				"max" : 100,
-				"value" : 50
-			},
-			"glow" :
-			{
-				"order" : 15,
-				"text" : "ui_lobo_glow",
-				"type" : "slider",
-				"min" : 0,
-				"max" : 100,
-				"value" : 60
-			},
-			"vignette" :
-			{
-				"order" : 16,
+				"order" : 115,
 				"text" : "ui_lobo_vignette",
 				"type" : "slider",
-				"min" : 0,
-				"max" : 100,
 				"value" : 55
+			},
+			"weather" : 
+			{
+				"index" : 7,
+				"options" : 
+				[
+					{
+						"label" : "ui_lobo_snow",
+						"value" : "snow"
+					},
+					{
+						"label" : "ui_lobo_embers",
+						"value" : "embers"
+					},
+					{
+						"label" : "ui_lobo_rain",
+						"value" : "rain"
+					},
+					{
+						"label" : "ui_lobo_clear",
+						"value" : "none"
+					}
+				],
+				"order" : 107,
+				"text" : "ui_lobo_weather",
+				"type" : "combo",
+				"value" : "snow"
 			}
 		},
 		"supportsaudioprocessing" : true
 	},
 	"preview" : "preview.jpg",
-	"tags" : [ "Animal", "Fantasy" ],
+	"ratingsex" : "none",
+	"ratingviolence" : "none",
+	"snapshotformat" : -1,
+	"snapshotoverlay" : "",
+	"tags" : [ "Animal" ],
 	"title" : "Lobo · Reaper — ASCII wolf",
 	"type" : "web",
-	"version" : 1,
-	"visibility" : "private"
+	"version" : 2,
+	"visibility" : "public",
+	"workshopid" : "3851109590",
+	"workshopurl" : "steam://url/CommunityFilePage/3851109590"
 }
