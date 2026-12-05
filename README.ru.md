@@ -122,10 +122,20 @@ python tools/shot.py --out shots/a.png --bench 900          # мс на кадр
 - Застывшая картинка с застывшим оверлеем — это правило паузы движка для развёрнутых и полноэкранных окон, а не зависшая страница.
 - После правок запустите установщик ещё раз: он закрывает и заново открывает уже включённые обои, иначе движок держит старую страницу.
 
+Обновление предмета в Мастерской публикуется из редактора Wallpaper Engine, остальное делает [`tools/workshop.ps1`](tools/workshop.ps1):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\workshop.ps1 status   # репо против копии в движке и предмет глазами Steam
+powershell -ExecutionPolicy Bypass -File tools\workshop.ps1 push     # проверки, установка, текст страницы в буфер, шаги в редакторе
+powershell -ExecutionPolicy Bypass -File tools\workshop.ps1 pull     # после публикации: забрать project.json и превью, которые переписал редактор
+```
+
+По шагам: [docs/WORKSHOP.md](docs/WORKSHOP.md).
+
 ## Проверки
 
 ```powershell
-python tools/check.py                      # 95 проверок: project.json, переводы, CSP, запрещённые API, синтаксис JS, ссылки на Мастерскую
+python tools/check.py                      # 97 проверок: project.json, переводы, CSP, запрещённые API, синтаксис JS, ссылки на Мастерскую, ASCII в скриптах
 gitleaks dir . --config .gitleaks.toml     # секреты; ещё хук pre-commit и задача CI
 python tools/package.py                    # dist/lobo-<версия>.zip и dist/SHA256SUMS
 ```
@@ -140,6 +150,7 @@ tools/install.ps1       скопировать в Wallpaper Engine и включ
 tools/shot.py           снимки без окна и замер кадра
 tools/check.py          статические проверки
 tools/package.py        архив выпуска
+tools/workshop.ps1      Мастерская для сопровождающего: status, push, pull
 docs/                   картинки для README, STATUS.md и WORKSHOP.md (для сопровождающего)
 ```
 

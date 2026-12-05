@@ -13,7 +13,8 @@ For every wallpaper in wallpapers/<name>/:
   - no network, storage or eval API appears in the scripts;
   - node --check accepts every script (skipped with a note when node is not installed);
   - once it is in the Steam Workshop (workshopid in project.json), both READMEs link to that item.
-And for the repository: VERSION is semver and CHANGELOG.md has a section for it; NOTICE has its Required Notice.
+And for the repository: VERSION is semver and CHANGELOG.md has a section for it; NOTICE has its Required Notice;
+the PowerShell scripts in tools/ are plain ASCII (Windows PowerShell 5.1 reads a script without a BOM as ANSI).
 Standard library only.
 """
 import json
@@ -178,6 +179,8 @@ def check_repo(c):
     c.ok(version and f"## [{version}]" in changelog, f"CHANGELOG.md has no section ## [{version}]")
     notice = (ROOT / "NOTICE").read_text(encoding="utf-8") if (ROOT / "NOTICE").is_file() else ""
     c.ok(re.search(r"^Required Notice: Copyright \(c\) \d{4} ", notice, re.M), "NOTICE has no Required Notice line")
+    for script in sorted((ROOT / "tools").glob("*.ps1")):
+        c.ok(script.read_bytes().isascii(), f"tools/{script.name} is not plain ASCII: Windows PowerShell 5.1 would misread it")
 
 
 def main():

@@ -122,10 +122,20 @@ In Wallpaper Engine itself:
 - A frozen picture with a frozen overlay is the engine's pause rule for maximised and full-screen windows, not a hung page.
 - After an edit, run the installer again: it closes and reopens a wallpaper that is already on, or the engine keeps the old page.
 
+An update of the Steam Workshop item is published from Wallpaper Engine's editor; [`tools/workshop.ps1`](tools/workshop.ps1) does the rest of the round trip:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\workshop.ps1 status   # repo vs the engine's copy, and the item as Steam reports it
+powershell -ExecutionPolicy Bypass -File tools\workshop.ps1 push     # checks, install, the page text on the clipboard, the editor steps
+powershell -ExecutionPolicy Bypass -File tools\workshop.ps1 pull     # after publishing: take back the project.json and preview the editor rewrote
+```
+
+Step by step (in Russian): [docs/WORKSHOP.md](docs/WORKSHOP.md).
+
 ## Checks
 
 ```powershell
-python tools/check.py                      # 95 checks: project.json, translations, CSP, banned APIs, JS syntax, Workshop links
+python tools/check.py                      # 97 checks: project.json, translations, CSP, banned APIs, JS syntax, Workshop links, ASCII scripts
 gitleaks dir . --config .gitleaks.toml     # secrets; also a pre-commit hook and a CI job
 python tools/package.py                    # dist/lobo-<version>.zip and dist/SHA256SUMS
 ```
@@ -140,6 +150,7 @@ tools/install.ps1       copy into Wallpaper Engine and switch on
 tools/shot.py           headless screenshots and frame timing
 tools/check.py          static checks
 tools/package.py        release zip
+tools/workshop.ps1      Workshop round trip for the maintainer: status, push, pull
 docs/                   pictures for this README, STATUS.md and WORKSHOP.md (Russian, for the maintainer)
 ```
 

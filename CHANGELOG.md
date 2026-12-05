@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **reaper** is in the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3851109590>.
   Both READMEs link to it, and `tools/check.py` fails if a README loses the link.
+- `tools/workshop.ps1` for updating the Workshop item. `status` compares the repo with Wallpaper Engine's
+  copy and reads the item from Steam, including whether its page text is still the one in `docs/WORKSHOP.md`;
+  `push` runs the checks, installs and puts the page text on the clipboard for the editor's publish dialog;
+  `pull` takes back the `project.json` and preview the editor rewrote and refuses to overwrite uncommitted work.
+- `tools/check.py` fails on a PowerShell script in `tools/` that is not plain ASCII.
 
 ### Changed
 
