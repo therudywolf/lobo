@@ -10,6 +10,8 @@
             whether the page description is still the text in docs\WORKSHOP.md.
     push    Runs tools\check.py, copies the wallpaper into Wallpaper Engine with tools\install.ps1, puts
             the page description from docs\WORKSHOP.md on the clipboard and prints the editor steps.
+            Refuses while the engine copy has files newer than the repo's or another workshopid, as it
+            does after publishing until pull takes them back; -Force mirrors anyway.
             The editor's publish dialog fills its description field from project.json, so publishing
             it as it is may replace the page text: paste the page text into that field first.
     pull    After publishing: copies project.json and the preview, which the editor rewrites, back into
@@ -204,6 +206,22 @@ switch ($Action) {
     'push' {
         if (-not $wid) { Write-Warning 'project.json has no workshopid: the editor will create a new Workshop item, not update one.' }
         if (@(Get-Dirty).Count) { Write-Warning "wallpapers\$Name has uncommitted changes; the Workshop gets them as they are." }
+        if (-not $Force -and (Test-Path -LiteralPath $dst)) {
+            # install.ps1 mirrors the repo, so it would undo what the editor wrote on publishing
+            $theirsPath = Join-Path $dst 'project.json'
+            if (Test-Path -LiteralPath $theirsPath) {
+                $theirId = [string](Get-Prop ((Read-Text $theirsPath) | ConvertFrom-Json) 'workshopid')
+                $ours = if ($wid) { "item $wid" } else { 'no workshopid' }
+                if ($theirId -and $theirId -ne $wid) {
+                    throw "The engine copy is Workshop item $theirId, the repo's project.json has $ours. Run tools\workshop.ps1 pull first; -Force overwrites the engine copy."
+                }
+            }
+            $newer = @(Compare-Copies $src $dst | Where-Object { $_.State -eq 'newer in engine' -or $_.State -eq 'only in engine' })
+            if ($newer.Count) {
+                $list = ($newer | ForEach-Object { '{0} ({1})' -f $_.Path, $_.State }) -join ', '
+                throw "The engine copy has changes the repo does not: $list. If the editor wrote them on publishing, run tools\workshop.ps1 pull first; -Force overwrites them."
+            }
+        }
         Invoke-Checks
         $install = @{ Name = $Name }
         if ($EnginePath) { $install.EnginePath = $EnginePath }
