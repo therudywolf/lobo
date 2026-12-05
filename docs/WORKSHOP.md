@@ -62,7 +62,7 @@ A white reaper wolf in front of an eclipse, drawn in letters. It is not a video:
 [*] The head follows your cursor and looks around by itself when the cursor rests. The wolf blinks, twitches an ear and breathes.
 [*] Audio responsive: the eclipse corona turns into spectrum bars, the eyes and the sickle edges flash on bass.
 [*] 17 settings: colours, ASCII or pixel style, letter size, hood, sickles, eclipse or blood moon, forest, snow, embers or rain, haze, glow, grain.
-[*] Fits any screen: letter size and framing follow the screen, from 16:9 and 21:9 to 32:9, 4K and portrait.
+[*] Fits the screen: letter size and framing follow it, from 16:9 and 21:9 to 32:9 and 4K. On a portrait screen the sickles are cut by the edges.
 [*] Light: under 1 ms of GPU time per frame on an RTX 4070.
 [*] Offline: a Content-Security-Policy blocks every network request; nothing is stored.
 [/list]
@@ -78,7 +78,7 @@ Fan art inspired by Death from DreamWorks Animation's Puss in Boots: The Last Wi
 [*] Голова следит за курсором, а когда курсор стоит, волк осматривается сам. Моргает, дёргает ухом, дышит.
 [*] Реагирует на звук: корона затмения расходится столбиками спектра, глаза и кромка серпов вспыхивают на басах.
 [*] 17 настроек: цвета, стиль ASCII или пиксели, размер символа, капюшон, серпы, затмение или кровавая луна, лес, снег, искры или дождь, дымка, свечение, зерно.
-[*] Подстраивается под любой экран: размер символа и кадр зависят от экрана, от 16:9 и 21:9 до 32:9, 4K и вертикального.
+[*] Подстраивается под экран: размер символа и кадр зависят от него, от 16:9 и 21:9 до 32:9 и 4K. На вертикальном экране серпы обрезаются краями.
 [*] Лёгкие: меньше 1 мс видеокарты на кадр на RTX 4070.
 [*] Без сети: Content-Security-Policy блокирует любые запросы, ничего не хранится.
 [/list]
